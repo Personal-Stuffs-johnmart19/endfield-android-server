@@ -1,0 +1,21 @@
+plugins {
+    id 'com.android.application' version '9.5.3'
+}
+
+android {
+    namespace 'dev.endfield.localprobe'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'dev.endfield.localprobe'
+        minSdk 28
+        targetSdk 36
+        versionCode 1
+        versionName '0.1.0'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
