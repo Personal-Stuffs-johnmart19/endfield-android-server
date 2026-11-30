@@ -29,11 +29,12 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.BindException;
+import android.graphics.drawable.Icon;
 import java.net.HttpURLConnection;
 import java.net.InetSocketAddress;
 import java.net.Proxy;
 import java.net.Socket;
-import java.net.URL;
+import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.security.GeneralSecurityException;
@@ -491,7 +492,7 @@ public final class ServerService extends Service {
     private static boolean configIsReady() {
         HttpURLConnection connection = null;
         try {
-            connection = (HttpURLConnection) new URL(CONFIG_URL + "/get_server_list")
+            connection = (HttpURLConnection) URI.create(CONFIG_URL + "/get_server_list").toURL()
                     .openConnection(Proxy.NO_PROXY);
             connection.setInstanceFollowRedirects(false);
             connection.setConnectTimeout(500);
@@ -583,7 +584,7 @@ public final class ServerService extends Service {
                 .setOnlyAlertOnce(true)
                 .setOngoing(true)
                 .addAction(new Notification.Action.Builder(
-                        android.R.drawable.ic_menu_close_clear_cancel, "Stop", stop).build())
+                        Icon.createWithResource(this, android.R.drawable.ic_menu_close_clear_cancel), "Stop", stop).build())
                 .build();
     }
 
@@ -601,6 +602,7 @@ public final class ServerService extends Service {
     }
 
     private static final class WorkError extends IOException {
+        private static final long serialVersionUID = 1L;
         WorkError(String message) {
             super(message);
         }

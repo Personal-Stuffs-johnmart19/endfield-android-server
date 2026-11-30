@@ -76,7 +76,6 @@ public final class MainActivity extends Activity {
         setContentView(scroll);
     }
 
-    @SuppressWarnings("deprecation")
     private void requestConsent() {
         ConnectivityManager connectivity = getSystemService(ConnectivityManager.class);
         NetworkCapabilities caps = connectivity.getNetworkCapabilities(connectivity.getActiveNetwork());
@@ -90,7 +89,6 @@ public final class MainActivity extends Activity {
     }
 
     @Override
-    @SuppressWarnings("deprecation")
     protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
         if (request != VPN_CONSENT) return;

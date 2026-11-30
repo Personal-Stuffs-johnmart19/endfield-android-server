@@ -347,6 +347,7 @@ final class LoopbackProbe {
     private record Field(long value, int offset, int length) {}
 
     static final class ProbeFailure extends IOException {
+        private static final long serialVersionUID = 1L;
         ProbeFailure(String message) {
             super(message);
         }
