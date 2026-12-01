@@ -6,3 +6,5 @@ app/packaged-native/
 dist/
 *.iml
 .codex/
+# Per-project Python virtual environment
+.venv/
